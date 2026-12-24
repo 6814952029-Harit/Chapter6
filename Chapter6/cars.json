@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "brand": "Toyota",
+    "model": "Camry 2.5 HEV",
+    "year": 2024,
+    "price": "1,659,000 บาท",
+    "description": "รถยนต์ซีดานไฮบริด ประหยัดน้ำมัน นั่งสบาย เหมาะสำหรับครอบครัวและผู้บริหาร",
+    "image": "https://via.placeholder.com/300x180?text=Toyota+Camry"
+  },
+  {
+    "id": 2,
+    "brand": "Honda",
+    "model": "Civic e:HEV RS",
+    "year": 2024,
+    "price": "1,259,000 บาท",
+    "description": "สปอร์ตซีดานสมรรถนะสูง ดีไซน์โฉบเฉี่ยว พร้อมระบบความปลอดภัยครบครัน",
+    "image": "https://via.placeholder.com/300x180?text=Honda+Civic"
+  },
+  {
+    "id": 3,
+    "brand": "BYD",
+    "model": "Atto 3 Extended",
+    "year": 2024,
+    "price": "1,049,000 บาท",
+    "description": "รถยนต์ไฟฟ้า 100% SUV ขนาดกะทัดรัด วิ่งได้ไกล 480 กม. ต่อการชาร์จหนึ่งครั้ง",
+    "image": "https://via.placeholder.com/300x180?text=BYD+Atto+3"
+  }
+]

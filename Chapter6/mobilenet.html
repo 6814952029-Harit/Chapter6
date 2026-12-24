@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TensorFlow.js Test</title>
+    <!-- โหลด TensorFlow.js และ MobileNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+</head>
+<body>
+    <h1>TensorFlow.js Image Classification Test</h1>
+    <input type="file" id="imageUpload" accept="image/*">
+    <p id="status">Loading model...</p>
+    
+    <!-- ส่วนแสดงรูปภาพที่เลือก -->
+    <img id="preview" style="max-width: 300px; display: none; margin-top: 10px;" />
+    
+    <!-- ส่วนแสดงผลการทำนาย -->
+    <div id="result" style="margin-top: 10px; font-weight: bold;"></div>
+
+    <script>
+        let model;
+        const status = document.getElementById('status');
+        const preview = document.getElementById('preview');
+        const result = document.getElementById('result');
+        const imageUpload = document.getElementById('imageUpload');
+
+        // 1. โหลดโมเดล MobileNet ทันทีที่เปิดหน้าเว็บ
+        async function loadModel() {
+            model = await mobilenet.load();
+            status.innerText = 'Upload an image to classify.';
+        }
+        loadModel();
+
+        // 2. เมื่อผู้ใช้เลือกไฟล์รูปภาพ
+        imageUpload.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // แสดงรูปภาพบนหน้าเว็บ
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                result.innerText = 'Classifying...';
+
+                // รอให้รูปโหลดเสร็จก่อนส่งให้ AI ทำนาย
+                preview.onload = async () => {
+                    if (!model) {
+                        result.innerText = 'Model is still loading, please wait...';
+                        return;
+                    }
+                    const predictions = await model.classify(preview);
+                    result.innerHTML = predictions.map(p => 
+                        `${p.className}: ${(p.probability * 100).toFixed(2)}%`
+                    ).join('<br>');
+                };
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
